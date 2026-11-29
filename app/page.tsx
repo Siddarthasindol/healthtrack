@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import SymptomChart from "@/components/SymptomChart";
 
@@ -195,21 +196,45 @@ export default function Home() {
             Your personal health journal
           </p>
 
-          <div className="mt-12 rounded-xl bg-teal-500/15 p-4 text-teal-300">
-            ◈ Overview
-          </div>
+          {/* Sidebar Navigation */}
+          <nav className="mt-12 space-y-2">
 
-          <p className="mt-5 px-4 text-slate-400">
-            ▤ Symptom History
-          </p>
+            <Link
+              href="/"
+              className="block rounded-xl bg-teal-500/15 p-4 text-teal-300 transition hover:bg-teal-500/25"
+            >
+              ◈ Dashboard
+            </Link>
 
-          <p className="mt-5 px-4 text-slate-400">
-            ◷ Analytics
-          </p>
+            <Link
+              href="/symptoms"
+              className="block rounded-xl p-4 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            >
+              ▤ Symptom Tracker
+            </Link>
 
-          <p className="mt-5 px-4 text-slate-400">
-            ▧ Reports
-          </p>
+            <Link
+              href="/analytics"
+              className="block rounded-xl p-4 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            >
+              ◷ Analytics
+            </Link>
+
+            <Link
+              href="/reports"
+              className="block rounded-xl p-4 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            >
+              ▧ Reports
+            </Link>
+
+            <Link
+              href="/settings"
+              className="block rounded-xl p-4 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            >
+              ⚙ Settings
+            </Link>
+
+          </nav>
 
           {/* Sidebar Account */}
           <div className="mt-12 border-t border-slate-800 pt-6">
